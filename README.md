@@ -1,4 +1,4 @@
-# TodoApp
+# TodoApi
 
 Учебный REST API для заметок и задач. ASP.NET Core Web API (.NET 10), EF Core, PostgreSQL, JWT.
 
@@ -13,13 +13,15 @@
 
 ## Структура
 
-- `backend/WebAPI`: контроллеры, middleware
-- `backend/BusinessLogic`: сервисы и DTO
-- `backend/DataAccess`: EF Core, репозитории, миграции
-- `backend/Auth`: регистрация, вход, выдача JWT
-- `backend/Shared`: лимиты полей, исключения, валидация
-- `tests`: xUnit и интеграционные тесты
-- `bruno`: коллекция запросов
+- `src/TodoApi.WebApi`: контроллеры, middleware
+- `src/TodoApi.BusinessLogic`: сервисы и DTO
+- `src/TodoApi.DataAccess`: EF Core, репозитории, миграции
+- `src/TodoApi.Auth`: регистрация, вход, выдача JWT
+- `src/TodoApi.Shared`: лимиты полей, исключения, валидация
+- `tests/TodoApi.UnitTests`: модульные тесты
+- `tests/TodoApi.IntegrationTests`: интеграционные тесты
+- `api-tests/bruno`: коллекция запросов
+- `.github/workflows/ci.yml`: сборка и тесты в GitHub Actions
 - `docs/security-audit.md`: аудит безопасности
 
 ## Запуск
@@ -57,8 +59,10 @@ services:
 ## Тесты
 
 ```
-dotnet test
+dotnet test TodoApi.slnx
 ```
+
+Тесты также запускаются в GitHub Actions при каждом push в `main` и в pull request — см. `.github/workflows/ci.yml`.
 
 ## Ограничения
 
@@ -66,3 +70,11 @@ dotnet test
 - нет refresh-токенов и отзыва токена
 - rate limit хранится в памяти процесса
 - список не возвращает общее число записей
+
+## Участие в разработке
+
+Как подготовить окружение, запускать тесты и оформлять PR — в [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Лицензия
+
+Проект распространяется под лицензией MIT. Полный текст — в [LICENSE](LICENSE).

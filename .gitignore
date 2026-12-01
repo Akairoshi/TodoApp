@@ -44,8 +44,8 @@ dist/
 # ===========================
 # Bruno
 # ===========================
-bruno/**/*.env.json
-bruno/**/environments/*.env.json
+api-tests/bruno/**/*.env.json
+api-tests/bruno/**/environments/*.env.json
 
 # ===========================
 # IDE

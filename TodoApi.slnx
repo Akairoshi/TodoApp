@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TodoApi.Auth/TodoApi.Auth.csproj" />
+    <Project Path="src/TodoApi.BusinessLogic/TodoApi.BusinessLogic.csproj" />
+    <Project Path="src/TodoApi.DataAccess/TodoApi.DataAccess.csproj" />
+    <Project Path="src/TodoApi.Shared/TodoApi.Shared.csproj" />
+    <Project Path="src/TodoApi.WebApi/TodoApi.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TodoApi.UnitTests/TodoApi.UnitTests.csproj" />
+    <Project Path="tests/TodoApi.IntegrationTests/TodoApi.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

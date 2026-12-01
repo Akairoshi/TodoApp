@@ -1,7 +1,7 @@
-# Аудит безопасности TodoApp
+# Аудит безопасности TodoApi
 
 **Дата:** 2026-10-27  
-**Область:** backend (.NET 10), конфигурация, Docker, Bruno, файлы IDE.  
+**Область:** src (.NET 10), конфигурация, Docker, Bruno, файлы IDE.  
 **Статус:** только анализ и read-only проверки; существующие данные не читались и не изменялись. Значения секретов в документе не приводятся.
 
 ## Краткое резюме
@@ -25,8 +25,8 @@
 
 - `.env:2`
 - `docker-compose.yml:29`
-- `backend/WebAPI/Program.cs:17-31`
-- `backend/Auth/Services/AuthService.cs:23-38`
+- `src/TodoApi.WebApi/Program.cs:17-31`
+- `src/TodoApi.Auth/Services/AuthService.cs:23-38`
 
 **Описание:**
 
@@ -55,8 +55,8 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 **Где:**
 
 - `.env:1-2` — `DB_PASSWORD` и `JWT_SECRET`;
-- `backend/.idea/.idea.Todo/.idea/dataSources.xml:9`;
-- `backend/.idea/.idea.Todo/.idea/dataSources/data_sources_history.xml:12` — тот же пароль БД.
+- `src/.idea/.idea.Todo/.idea/dataSources.xml:9`;
+- `src/.idea/.idea.Todo/.idea/dataSources/data_sources_history.xml:12` — тот же пароль БД.
 
 **Описание:**
 
@@ -77,8 +77,8 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 **Где:**
 
 - `docker-compose.yml:30-31` — публикация `5000:8080`;
-- `backend/WebAPI/Properties/launchSettings.json:8,17` — `0.0.0.0`;
-- `backend/WebAPI/Program.cs` — нет `UseHttpsRedirection`/HSTS.
+- `src/TodoApi.WebApi/Properties/launchSettings.json:8,17` — `0.0.0.0`;
+- `src/TodoApi.WebApi/Program.cs` — нет `UseHttpsRedirection`/HSTS.
 
 **Описание:**
 
@@ -97,7 +97,7 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 ### 4. Публично известный JWT-ключ по умолчанию - исправленно
 
-**Где:** `backend/WebAPI/appsettings.json:9`.
+**Где:** `src/TodoApi.WebApi/appsettings.json:9`.
 
 **Описание:**
 
@@ -109,8 +109,8 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 **Где:**
 
-- `backend/WebAPI/Controllers/AuthController.cs:11-23`;
-- `backend/Auth/Services/AuthService.cs:16-54`;
+- `src/TodoApi.WebApi/Controllers/AuthController.cs:11-23`;
+- `src/TodoApi.Auth/Services/AuthService.cs:16-54`;
 - в `Program.cs` нет `AddRateLimiter`.
 
 **Описание:**
@@ -123,8 +123,8 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 **Где:**
 
-- `backend/Auth/Dto/LoginDto.cs:5-6`;
-- `backend/Auth/Services/AuthService.cs:41-54`.
+- `src/TodoApi.Auth/Dto/LoginDto.cs:5-6`;
+- `src/TodoApi.Auth/Services/AuthService.cs:41-54`.
 
 **Описание:**
 
@@ -144,7 +144,7 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 ### 8. Раскрытие существующих пользователей - исправленно
 
-**Где:** `backend/Auth/Services/AuthService.cs:20,43-45`.
+**Где:** `src/TodoApi.Auth/Services/AuthService.cs:20,43-45`.
 
 **Описание:**
 
@@ -158,9 +158,9 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 **Где:**
 
-- `backend/Auth/Services/AuthService.cs:21`;
-- `backend/BusinessLogic/Services/NoteService/NoteService.cs:29,39,48,65`;
-- `backend/BusinessLogic/Services/TaskService/TaskService.cs:29,39,50,66`;
+- `src/TodoApi.Auth/Services/AuthService.cs:21`;
+- `src/TodoApi.BusinessLogic/Services/NoteService/NoteService.cs:29,39,48,65`;
+- `src/TodoApi.BusinessLogic/Services/TaskService/TaskService.cs:29,39,50,66`;
 - в `Program.cs` нет глобального обработчика.
 
 **Описание:**
@@ -173,8 +173,8 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 **Где:**
 
-- `backend/WebAPI/Program.cs:23-31`;
-- `backend/Auth/Services/AuthService.cs:32-38`.
+- `src/TodoApi.WebApi/Program.cs:23-31`;
+- `src/TodoApi.Auth/Services/AuthService.cs:32-38`.
 
 **Описание:**
 
@@ -186,8 +186,8 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 **Где:**
 
-- `backend/.dockerignore:1-5`;
-- `backend/Dockerfile:10`.
+- `src/.dockerignore:1-5`;
+- `src/Dockerfile:10`.
 
 **Описание:**
 
@@ -197,7 +197,7 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 ### 12. OpenAPI/Scalar доступны без авторизации - исправленно
 
-**Где:** `backend/WebAPI/Program.cs:73-74`.
+**Где:** `src/TodoApi.WebApi/Program.cs:73-74`.
 
 **Описание:**
 
@@ -209,9 +209,9 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 **Где:**
 
-- `backend/WebAPI/Controllers/NoteController.cs:21-27`;
-- `backend/WebAPI/Controllers/TaskController.cs:29-35`;
-- `backend/DataAccess/Data/AppDbContext.cs:16-17,26-27`.
+- `src/TodoApi.WebApi/Controllers/NoteController.cs:21-27`;
+- `src/TodoApi.WebApi/Controllers/TaskController.cs:29-35`;
+- `src/TodoApi.DataAccess/Data/AppDbContext.cs:16-17,26-27`.
 
 **Описание:**
 
@@ -221,14 +221,14 @@ GET /Note с токеном на JWT_SECRET из .env             -> 200
 
 ## Низкий риск и hardening
 
-- В `bruno/TodoWebApi/Note/Create note.yml:11` и `bruno/TodoWebApi/Task/Create task.yml:11` захардкожен Bearer-токен. Он истёк `2026-05-08 13:08 UTC` и не подписан текущим `.env`-секретом, но его нужно удалить; если он когда-то был рабочим, считать аккаунт `test` скомпрометированным.
+- В `api-tests/bruno/Note/Create note.yml:11` и `api-tests/bruno/Task/Create task.yml:11` захардкожен Bearer-токен. Он истёк `2026-05-08 13:08 UTC` и не подписан текущим `.env`-секретом, но его нужно удалить; если он когда-то был рабочим, считать аккаунт `test` скомпрометированным.
 - Потенциальный stored XSS, если появится UI, который рендерит `Name`/`Text` как HTML. Сейчас фронтенда в проекте нет; при добавлении использовать экранирование и CSP.
-- В `backend/DataAccess/Data/UserRepo/UserRepository.cs:33` логируется имя пользователя; DTO-записи с `Password` при случайном логировании раскроют пароль через `ToString()`. Не логировать DTO и добавить redaction.
-- `backend/BusinessLogic/BusinessLogic.csproj:12-15`: `InternalsVisibleTo("xUnit-Tests")` без strong name.
+- В `src/TodoApi.DataAccess/Data/UserRepo/UserRepository.cs:33` логируется имя пользователя; DTO-записи с `Password` при случайном логировании раскроют пароль через `ToString()`. Не логировать DTO и добавить redaction.
+- `src/TodoApi.BusinessLogic/TodoApi.BusinessLogic.csproj:12-15`: `InternalsVisibleTo("TodoApi.UnitTests")` без strong name.
 - `TaskProgressStatus` принимает произвольные числа (`TaskDtos.cs:6-7`, `TaskService.cs:54,75`) — добавить `Enum.IsDefined`.
 - `UserModel.PasswordHash` не помечен `[JsonIgnore]`; сейчас не утекает, но это защита на будущее.
-- `backend/DataAccess/Extensions.cs:17`: строка подключения собирается интерполяцией; лучше `NpgsqlConnectionStringBuilder`.
-- `backend/Dockerfile:1,13` и `docker-compose.yml:3` используют плавающие теги; закрепить digest и добавить сканирование образа (Trivy).
+- `src/TodoApi.DataAccess/Extensions.cs:17`: строка подключения собирается интерполяцией; лучше `NpgsqlConnectionStringBuilder`.
+- `src/Dockerfile:1,13` и `docker-compose.yml:3` используют плавающие теги; закрепить digest и добавить сканирование образа (Trivy).
 - Нет `read_only`, `cap_drop`, `no-new-privileges` в compose; `USER app` в Dockerfile — хорошо.
 
 ## Что проверено и находится в порядке

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>c9121e0e-b9d6-4cf2-88a4-79a6737f8872</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.7" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.7" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
+	<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.7" />
+	<PackageReference Include="Scalar.AspNetCore" Version="2.14.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TodoApi.DataAccess\TodoApi.DataAccess.csproj" />
+	  <ProjectReference Include="..\TodoApi.BusinessLogic\TodoApi.BusinessLogic.csproj" />
+	  <ProjectReference Include="..\TodoApi.Auth\TodoApi.Auth.csproj" />
+	  <ProjectReference Include="..\TodoApi.Shared\TodoApi.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

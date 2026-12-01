@@ -30,8 +30,8 @@ services:
     restart: unless-stopped
 
   migrator:
-    build: ./backend
-    image: todoapp-api
+    build: ./src
+    image: todoapi-api
     depends_on:
       db:
         condition: service_healthy
@@ -43,8 +43,8 @@ services:
     restart: "no"
 
   api:
-    build: ./backend
-    image: todoapp-api
+    build: ./src
+    image: todoapi-api
     depends_on:
       db:
         condition: service_healthy
