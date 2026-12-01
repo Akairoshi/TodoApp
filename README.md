@@ -77,4 +77,4 @@ dotnet test TodoApi.slnx
 
 ## Лицензия
 
-Проект распространяется под лицензией MIT. Полный текст — в [LICENSE](LICENSE).
+Проект распространяется под лицензией [MIT](LICENSES\MIT.txt).
