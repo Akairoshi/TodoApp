@@ -1,6 +1,6 @@
 # TodoApi
 
-Учебный REST API для заметок и задач. ASP.NET Core Web API (.NET 10), EF Core, PostgreSQL, JWT.
+Простой REST API для заметок и задач. ASP.NET Core Web API (.NET 10), EF Core, PostgreSQL, JWT.
 
 ## Что внутри
 
@@ -78,3 +78,5 @@ dotnet test TodoApi.slnx
 ## Лицензия
 
 Проект распространяется под лицензией [MIT](LICENSES\MIT.txt).
+
+✌️🫩🫩🫩
